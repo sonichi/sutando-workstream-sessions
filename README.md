@@ -57,3 +57,24 @@ Unset, every entry point exits 1 with a message naming `SUTANDO_REPO` — never 
 **The guard is never vendored here.** `team_result_guard.py` has one owner in sutando's
 `src/`; this repo imports it. `tests/shared-guard-contract.test.py` asserts that — it fails
 if any of its three symbols are redefined locally.
+
+---
+
+# task-sequencing — EXPERIMENTAL
+
+> Moved here from `sonichi/sutando` on 2026-12-24. Written by Kewei Chen
+> (sonichi/sutando#7110 and #7205).
+
+A read-only planning command: give it a list of tasks and what each depends on, and it
+says which can run next. It does not see, start or change real tasks.
+See [the plan and outcome contract](docs/task-sequencing.md).
+
+It was moved because no agent asked had used it yet. A real piece of work where it changed
+what an agent did next is the bar for putting it back.
+
+It needs nothing from a sutando checkout:
+
+```bash
+python3 task-sequencing/scripts/sequence.py plan.json --outcomes outcomes.json
+python3 task-sequencing/tests/planner.test.py
+```
